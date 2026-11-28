@@ -10,6 +10,7 @@ const FOOTER_LINKS = [
   { href: "/verticals", label: "Verticals" },
   { href: "/details-matter", label: "Details Matter" },
   { href: "https://goatportal.com", label: "GOAT Portal" },
+  { href: "https://goatportal.com/status", label: "System Status" },
 ];
 
 export function SiteFooter() {

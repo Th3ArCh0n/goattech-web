@@ -58,68 +58,74 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:pb-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
-            THE ANTI-MSP · GREATER GRAND RAPIDS
-          </p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-6xl sm:leading-[1.05]">
-            What do you need from the GOAT?
-          </h1>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[15px] font-medium text-white transition-colors duration-150 hover:bg-[var(--accent-hover)]"
-            >
-              <span>Get in touch</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-            </Link>
-            <Link
-              href="/flags"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-white px-6 py-3 text-[15px] font-medium text-[var(--text)] transition-colors duration-150 hover:bg-[var(--surface)]"
-            >
-              <span>MSP Red Flags</span>
-            </Link>
-          </div>
-        </div>
-
-        {/* 3 Core Service Cards */}
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {SERVICE_CARDS.map((card) => {
-            const Icon = card.icon;
-            return (
+      <section className="hero-glow relative overflow-hidden pb-16 pt-14 sm:pt-20 lg:pb-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white/90 px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--accent)] shadow-2xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+              THE ANTI-MSP · GREATER GRAND RAPIDS
+            </p>
+            <h1 className="mt-5 text-4xl font-semibold tracking-[-0.035em] text-[var(--text)] sm:text-6xl sm:leading-[1.04]">
+              What do you need from the GOAT?
+            </h1>
+            <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-[var(--text-2)]">
+              Honest business phones, rock-solid networks, custom hardware, and security
+              — without bloated monthly MSP contracts.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
-                key={card.href}
-                href={card.href}
-                className="group flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-white hover:shadow-[var(--shadow-hover)]"
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[15px] font-medium text-white shadow-sm transition-all duration-150 hover:bg-[var(--accent-hover)] active:scale-[0.98]"
               >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--accent)]">
-                      {card.eyebrow}
-                    </span>
-                    <Icon
-                      className="h-5 w-5 text-[var(--text-3)] transition-colors group-hover:text-[var(--accent)]"
-                      strokeWidth={1.6}
+                <span>Get in touch</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+              </Link>
+              <Link
+                href="/flags"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-white px-6 py-3 text-[15px] font-medium text-[var(--text)] shadow-2xs transition-all duration-150 hover:border-[var(--accent)]/40 hover:bg-[var(--surface)]"
+              >
+                <span>MSP Red Flags</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* 3 Core Service Cards */}
+          <div className="mt-14 grid gap-5 md:grid-cols-3">
+            {SERVICE_CARDS.map((card) => {
+              const Icon = card.icon;
+              return (
+                <Link
+                  key={card.href}
+                  href={card.href}
+                  className="group flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-white p-7 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--accent)]/30 hover:shadow-[var(--shadow-hover)]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] transition-colors duration-200 group-hover:bg-[var(--accent)] group-hover:text-white">
+                        <Icon className="h-5 w-5" strokeWidth={1.7} />
+                      </span>
+                      <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--text-3)]">
+                        {card.eyebrow}
+                      </span>
+                    </div>
+                    <h2 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">
+                      {card.title}
+                    </h2>
+                    <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--text-2)]">
+                      {card.description}
+                    </p>
+                  </div>
+                  <div className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)]">
+                    <span>Explore</span>
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
+                      strokeWidth={1.75}
                     />
                   </div>
-                  <h2 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">
-                    {card.title}
-                  </h2>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--text-2)]">
-                    {card.description}
-                  </p>
-                </div>
-                <div className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)]">
-                  <span>Explore</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
-                    strokeWidth={1.75}
-                  />
-                </div>
-              </Link>
-            );
-          })}
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -209,30 +215,39 @@ export default function HomePage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="border-t border-[var(--border)] bg-[var(--surface)] py-16">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-8">
-          <div>
-            <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[var(--text)]">
-              Ready to ditch the monthly-fee MSP model?
-            </h2>
-            <p className="mt-1.5 text-[15px] text-[var(--text-2)]">
-              Greater Grand Rapids Area · Monday — Friday, 8am — 5:30pm
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
-            >
-              <span>Contact Us</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-            </Link>
-            <Link
-              href="https://goatportal.com"
-              className="inline-flex items-center rounded-full border border-[var(--border-strong)] bg-white px-6 py-3 text-[14px] font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-2)]"
-            >
-              GOAT Portal
-            </Link>
+      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+        <div className="relative overflow-hidden rounded-3xl bg-[var(--navy)] px-7 py-12 text-white shadow-[var(--shadow-hover)] sm:px-12 sm:py-14">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[var(--accent)]/30 blur-3xl"
+          />
+          <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+            <div>
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-sky-300">
+                GREATER GRAND RAPIDS · MON–FRI 8AM–5:30PM
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
+                Ready to ditch the monthly-fee MSP model?
+              </h2>
+              <p className="mt-2 text-[15px] text-slate-300">
+                Talk directly with an engineer, or jump straight into GOAT Portal.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-semibold text-[var(--navy)] transition-all hover:bg-slate-100 active:scale-[0.98]"
+              >
+                <span>Contact Us</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+              </Link>
+              <Link
+                href="https://goatportal.com"
+                className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-6 py-3 text-[14px] font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/15"
+              >
+                GOAT Portal
+              </Link>
+            </div>
           </div>
         </div>
       </section>

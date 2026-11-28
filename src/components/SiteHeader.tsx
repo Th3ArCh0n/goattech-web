@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
 const SERVICE_LINKS = [
   { href: "/phones", label: "Phones" },
@@ -13,12 +13,23 @@ const SERVICE_LINKS = [
 ];
 
 function PortalButtons() {
-  const buttonClass = "inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[var(--accent)] px-4 py-3 text-[15px] font-medium text-white transition-colors duration-150 hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] lg:py-2 lg:text-[13px]";
+  const secondaryClass =
+    "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-white px-4 py-2.5 text-[14px] font-medium text-[var(--text)] transition-all duration-150 hover:border-[var(--accent)]/40 hover:bg-[var(--surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] lg:py-1.5 lg:text-[13px]";
+  const primaryClass =
+    "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--accent)] px-4 py-2.5 text-[14px] font-medium text-white shadow-xs transition-all duration-150 hover:bg-[var(--accent-hover)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] lg:py-1.5 lg:text-[13px]";
 
   return (
     <>
-      <Link href="https://goatportal.com" className={buttonClass}>GOAT Portal</Link>
-      <a href="https://goatportal.com/tickets" target="_blank" rel="noopener noreferrer" className={buttonClass}>
+      <Link href="https://goatportal.com" className={secondaryClass}>
+        <span>GOAT Portal</span>
+        <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-3)]" strokeWidth={1.75} />
+      </Link>
+      <a
+        href="https://goatportal.com/tickets"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={primaryClass}
+      >
         Submit a Ticket<span className="sr-only"> (opens in a new tab)</span>
       </a>
     </>
