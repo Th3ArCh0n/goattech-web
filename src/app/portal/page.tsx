@@ -52,7 +52,7 @@ const PORTAL_ACTIONS = [
   {
     title: "Open A Ticket",
     description: "Submit or track an IT support ticket in the GOAT Support Portal.",
-    href: "https://support.goattechllc.com",
+    href: "https://support.goattechllc.com/tickets",
     external: true,
     icon: LifeBuoy,
     tag: "TICKETS",
