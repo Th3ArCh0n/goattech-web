@@ -228,7 +228,7 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </Link>
             <Link
-              href="/portal"
+              href="https://goatportal.com"
               className="inline-flex items-center rounded-full border border-[var(--border-strong)] bg-white px-6 py-3 text-[14px] font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-2)]"
             >
               GOAT Portal

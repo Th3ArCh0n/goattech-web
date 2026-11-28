@@ -9,7 +9,7 @@ const FOOTER_LINKS = [
   { href: "/flags", label: "MSP Red Flags" },
   { href: "/verticals", label: "Verticals" },
   { href: "/details-matter", label: "Details Matter" },
-  { href: "/portal", label: "GOAT Portal" },
+  { href: "https://goatportal.com", label: "GOAT Portal" },
 ];
 
 export function SiteFooter() {

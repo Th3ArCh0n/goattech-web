@@ -49,7 +49,7 @@ export default function PhonesPage() {
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </Link>
             <Link
-              href="/portal"
+              href="https://goatportal.com"
               className="inline-flex items-center rounded-full border border-[var(--border-strong)] bg-white px-5 py-3 text-[14px] font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface)]"
             >
               PBX User Guide &amp; Portal
@@ -88,7 +88,7 @@ export default function PhonesPage() {
         </Link>
 
         <Link
-          href="/portal"
+          href="https://goatportal.com"
           className="group rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-7 transition-all hover:border-[var(--border-strong)] hover:bg-white hover:shadow-[var(--shadow-hover)]"
         >
           <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
