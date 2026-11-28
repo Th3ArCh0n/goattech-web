@@ -18,7 +18,7 @@ function PortalButtons() {
   return (
     <>
       <Link href="/portal" className={buttonClass}>GOAT Portal</Link>
-      <a href="https://support.goattechllc.com" target="_blank" rel="noopener noreferrer" className={buttonClass}>
+      <a href="https://support.goattechllc.com/tickets" target="_blank" rel="noopener noreferrer" className={buttonClass}>
         Submit a Ticket<span className="sr-only"> (opens in a new tab)</span>
       </a>
     </>
