@@ -126,14 +126,14 @@ export function SiteFooter() {
                   href="tel:6165288033"
                   className="font-mono text-[var(--text-2)] transition-colors hover:text-[var(--accent)]"
                 >
-                  616.528.8033
+                  616-528-8033
                 </a>
               </p>
             </div>
             <div className="pt-1">
               <Link
                 href="/contact"
-                className="inline-flex items-center rounded-full bg-[var(--text)] px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[var(--accent)]"
+                className="inline-flex items-center rounded-full bg-[var(--accent)] px-4 py-2 text-[13px] font-medium text-white shadow-xs transition-colors hover:bg-[var(--accent-hover)]"
               >
                 Get in touch
               </Link>
