@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ThemeToggle } from "./ThemeToggle";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
@@ -14,9 +15,9 @@ const SERVICE_LINKS = [
 
 function PortalButtons() {
   const secondaryClass =
-    "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-white px-4 py-2.5 text-[14px] font-medium text-[var(--text)] transition-all duration-150 hover:border-[var(--accent)]/40 hover:bg-[var(--surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] lg:py-1.5 lg:text-[13px]";
+    "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--text)] transition-all duration-150 hover:border-[var(--accent)]/40 hover:bg-[var(--surface-2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] min-[1160px]:py-1.5";
   const primaryClass =
-    "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--accent)] px-4 py-2.5 text-[14px] font-medium text-white shadow-xs transition-all duration-150 hover:bg-[var(--accent-hover)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] lg:py-1.5 lg:text-[13px]";
+    "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white transition-all duration-150 hover:bg-[var(--accent-hover)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] min-[1160px]:py-1.5";
 
   return (
     <>
@@ -40,6 +41,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileTrigger = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -50,6 +52,12 @@ export function SiteHeader() {
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
+        if (dropdownRef.current?.contains(document.activeElement)) {
+          dropdownRef.current.querySelector("button")?.focus();
+        }
+        if (mobileTrigger.current?.getAttribute("aria-expanded") === "true") {
+          mobileTrigger.current.focus();
+        }
         setServicesOpen(false);
         setMobileOpen(false);
       }
@@ -75,8 +83,8 @@ export function SiteHeader() {
   );
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[var(--border)] bg-white/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+    <header className="sticky top-0 z-40 w-full border-b border-[var(--border)] bg-[var(--surface-translucent)] backdrop-blur-xl">
+      <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         {/* Brand */}
         <Link
           href="/"
@@ -85,24 +93,24 @@ export function SiteHeader() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo.png"
-            alt="The GOAT Tech"
+            alt=""
             width={32}
             height={32}
             className="h-8 w-8 rounded-full object-contain"
           />
-          <span className="text-[15px] font-semibold tracking-[-0.015em] text-[var(--text)]">
+          <span className="text-lg font-semibold tracking-tight text-[var(--text)]">
             The GOAT Tech
           </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 min-[1160px]:flex">
           <Link
             href="/"
             aria-current={pathname === "/" ? "page" : undefined}
-            className={`rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+            className={`rounded-lg px-2 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
               pathname === "/"
-                ? "bg-[var(--surface)] text-[var(--text)]"
+                ? "bg-[var(--surface-2)] text-[var(--text)]"
                 : "text-[var(--text-2)] hover:text-[var(--text)]"
             }`}
           >
@@ -112,17 +120,16 @@ export function SiteHeader() {
           <div
             ref={dropdownRef}
             className="relative"
-            onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}
+            onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false); }}
           >
             <button
               type="button"
               aria-expanded={servicesOpen}
-              aria-controls="services-menu"
+              aria-controls={servicesOpen ? "services-menu" : undefined}
               onClick={() => setServicesOpen((prev) => !prev)}
-              className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                 isServiceActive
-                  ? "bg-[var(--surface)] text-[var(--text)]"
+                  ? "bg-[var(--surface-2)] text-[var(--text)]"
                   : "text-[var(--text-2)] hover:text-[var(--text)]"
               }`}
             >
@@ -138,21 +145,19 @@ export function SiteHeader() {
             {servicesOpen && (
               <div
                 id="services-menu"
-                role="menu"
                 className="absolute left-0 top-full pt-2"
               >
-                <div className="w-72 rounded-2xl border border-[var(--border-strong)] bg-white/95 p-1.5 shadow-[var(--shadow-hover)] backdrop-blur-xl">
+                <div className="w-72 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-1.5 shadow-[var(--shadow-sheet)] backdrop-blur-xl">
                   {SERVICE_LINKS.map((item) => {
                     const active = pathname.startsWith(item.href);
                     return (
                       <Link
                         key={item.href}
                         href={item.href}
-                        role="menuitem"
-                        className={`block rounded-xl px-3.5 py-2.5 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                        className={`block rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                           active
-                            ? "bg-[var(--surface)] text-[var(--accent)]"
-                            : "text-[var(--text)] hover:bg-[var(--surface)]"
+                            ? "bg-[var(--accent-soft)] text-[var(--accent-text)]"
+                            : "text-[var(--text)] hover:bg-[var(--surface-2)]"
                         }`}
                       >
                         {item.label}
@@ -167,9 +172,9 @@ export function SiteHeader() {
           <Link
             href="/flags"
             aria-current={pathname === "/flags" ? "page" : undefined}
-            className={`rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+            className={`rounded-lg px-2 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
               pathname === "/flags"
-                ? "bg-[var(--surface)] text-[var(--text)]"
+                ? "bg-[var(--surface-2)] text-[var(--text)]"
                 : "text-[var(--text-2)] hover:text-[var(--text)]"
             }`}
           >
@@ -179,9 +184,9 @@ export function SiteHeader() {
           <Link
             href="/verticals"
             aria-current={pathname === "/verticals" ? "page" : undefined}
-            className={`rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+            className={`rounded-lg px-2 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
               pathname === "/verticals"
-                ? "bg-[var(--surface)] text-[var(--text)]"
+                ? "bg-[var(--surface-2)] text-[var(--text)]"
                 : "text-[var(--text-2)] hover:text-[var(--text)]"
             }`}
           >
@@ -191,9 +196,9 @@ export function SiteHeader() {
           <Link
             href="/contact"
             aria-current={pathname === "/contact" ? "page" : undefined}
-            className={`rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+            className={`rounded-lg px-2 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
               pathname === "/contact"
-                ? "bg-[var(--surface)] text-[var(--text)]"
+                ? "bg-[var(--surface-2)] text-[var(--text)]"
                 : "text-[var(--text-2)] hover:text-[var(--text)]"
             }`}
           >
@@ -203,16 +208,18 @@ export function SiteHeader() {
 
         {/* Right CTA & Mobile Toggle */}
         <div className="flex items-center gap-2.5">
-          <div className="hidden gap-2.5 lg:flex">
+          <ThemeToggle />
+          <div className="hidden gap-2.5 min-[1160px]:flex">
             <PortalButtons />
           </div>
 
           <button
             type="button"
+            ref={mobileTrigger}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] min-[1160px]:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" strokeWidth={1.75} />
@@ -225,23 +232,27 @@ export function SiteHeader() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[var(--border)] bg-white px-5 pb-6 pt-4 lg:hidden">
-          <nav aria-label="Mobile Navigation" className="space-y-1">
+        <div className="max-h-[calc(100dvh-77px)] overflow-y-auto border-t border-[var(--border)] bg-[var(--surface)] px-5 pb-6 pt-4 min-[1160px]:hidden">
+          <nav aria-label="Mobile Navigation" className="space-y-1"
+            onClick={event => {
+              if (event.target instanceof Element && event.target.closest("a")) setMobileOpen(false);
+            }}
+          >
             <Link
               href="/"
-              className="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-[var(--text)] hover:bg-[var(--surface)]"
+              className="block rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-2)]"
             >
               Home
             </Link>
             <div className="py-1">
-              <p className="px-3 pb-1 font-mono text-[11px] uppercase tracking-wider text-[var(--text-3)]">
+              <p className="px-3 pb-1 font-mono text-xs uppercase tracking-wider text-[var(--text-3)]">
                 Services
               </p>
               {SERVICE_LINKS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="block rounded-xl px-3 py-2 text-[15px] font-medium text-[var(--text-2)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+                  className="block rounded-xl px-3 py-2 text-base font-medium text-[var(--text-2)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
                 >
                   {item.label}
                 </Link>
@@ -249,19 +260,19 @@ export function SiteHeader() {
             </div>
             <Link
               href="/flags"
-              className="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-[var(--text)] hover:bg-[var(--surface)]"
+              className="block rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-2)]"
             >
               MSP Red Flags
             </Link>
             <Link
               href="/verticals"
-              className="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-[var(--text)] hover:bg-[var(--surface)]"
+              className="block rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-2)]"
             >
               Verticals
             </Link>
             <Link
               href="/contact"
-              className="block rounded-xl px-3 py-2.5 text-[15px] font-medium text-[var(--text)] hover:bg-[var(--surface)]"
+              className="block rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-2)]"
             >
               Contact
             </Link>

@@ -13,14 +13,14 @@ export default function PhonesPage() {
     <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
       <div className="grid items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent-text)]">
             GOAT COMMS · BUSINESS PHONES
           </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-5xl">
+          <h1 className="mt-3 text-[28px] font-semibold tracking-[-0.04em] text-[var(--text)] sm:text-[40px]">
             Get the GOAT
           </h1>
 
-          <div className="mt-6 space-y-5 text-[17px] leading-[1.65] text-[var(--text-2)]">
+          <div className="mt-6 space-y-5 text-base leading-[1.65] text-[var(--text-2)]">
             <p>
               The phones at your business are very important, I can tell already
               because you’re reading this. Well, GOAT Comms is a cloud-based
@@ -43,14 +43,14 @@ export default function PhonesPage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-base font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
             >
               <span>Quiet the screams</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </Link>
             <Link
               href="https://goatportal.com"
-              className="inline-flex items-center rounded-full border border-[var(--border-strong)] bg-white px-5 py-3 text-[14px] font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface)]"
+              className="inline-flex items-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-3 text-sm font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-2)]"
             >
               PBX User Guide &amp; Portal
             </Link>
@@ -58,7 +58,7 @@ export default function PhonesPage() {
         </div>
 
         <div className="lg:col-span-6">
-          <div className="overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
+          <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/phones.webp"
@@ -70,18 +70,18 @@ export default function PhonesPage() {
       </div>
 
       {/* Related Phone Links */}
-      <div className="mt-16 grid gap-5 sm:grid-cols-2">
+      <div className="mt-16 grid gap-6 sm:grid-cols-2">
         <Link
           href="/elevator"
-          className="group rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-7 transition-all hover:border-[var(--border-strong)] hover:bg-white hover:shadow-[var(--shadow-hover)]"
+          className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-all hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]"
         >
-          <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
+          <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-text)]">
             POTS REPLACEMENT
           </p>
           <h2 className="mt-2 text-xl font-semibold tracking-tight text-[var(--text)]">
             Elevator Phones
           </h2>
-          <p className="mt-2 text-[15px] text-[var(--text-2)]">
+          <p className="mt-2 text-base text-[var(--text-2)]">
             Lost your POTS line for your building’s elevator emergency phone?
             See how we keep inspectors happy.
           </p>
@@ -89,15 +89,15 @@ export default function PhonesPage() {
 
         <Link
           href="https://goatportal.com"
-          className="group rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-7 transition-all hover:border-[var(--border-strong)] hover:bg-white hover:shadow-[var(--shadow-hover)]"
+          className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-all hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]"
         >
-          <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
+          <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-text)]">
             EXISTING CUSTOMERS
           </p>
           <h2 className="mt-2 text-xl font-semibold tracking-tight text-[var(--text)]">
             GOAT Portal &amp; PBX Docs
           </h2>
-          <p className="mt-2 text-[15px] text-[var(--text-2)]">
+          <p className="mt-2 text-base text-[var(--text-2)]">
             Access GOAT Comms PBX, Terms &amp; Conditions, and the PBX User
             Guide PDF.
           </p>

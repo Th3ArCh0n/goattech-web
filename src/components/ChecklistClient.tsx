@@ -48,27 +48,27 @@ export function ChecklistClient() {
             type="button"
             onClick={() => toggle(step.id)}
             aria-pressed={isDone}
-            className={`flex w-full items-start gap-4 rounded-3xl border p-6 text-left transition-all ${
+            className={`flex w-full items-start gap-4 rounded-xl border p-6 text-left transition-all ${
               isDone
-                ? "border-[var(--accent)]/40 bg-[var(--surface)]/70 opacity-80"
-                : "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] hover:bg-white hover:shadow-[var(--shadow-card)]"
+                ? "border-[var(--border)] bg-[var(--surface-2)]"
+                : "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]"
             }`}
           >
             <span
-              className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors ${
+              className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                 isDone
                   ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                  : "border-[var(--border-strong)] bg-white text-transparent"
+                  : "border-[var(--border-strong)] bg-[var(--surface)] text-transparent"
               }`}
             >
               <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
             </span>
             <div>
-              <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
                 {step.label}
               </h2>
               <p
-                className={`mt-1.5 text-[16px] leading-[1.6] ${
+                className={`mt-1.5 text-base leading-[1.6] ${
                   isDone ? "text-[var(--text-3)] line-through" : "text-[var(--text-2)]"
                 }`}
               >

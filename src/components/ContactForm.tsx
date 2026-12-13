@@ -44,21 +44,21 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center">
-        <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-700">
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8 text-center">
+        <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--success-soft)] text-[var(--success)]">
           <CheckCircle2 className="h-6 w-6" strokeWidth={1.75} />
         </div>
         <h2 className="mt-4 text-xl font-semibold text-[var(--text)]">
           Message received
         </h2>
-        <p className="mt-2 text-[15px] text-[var(--text-2)]">
+        <p className="mt-2 text-base text-[var(--text-2)]">
           Thanks for reaching out. We’ll get back to you shortly during
           business hours (Monday — Friday, 8am — 5:30pm).
         </p>
         <button
           type="button"
           onClick={() => setSent(false)}
-          className="mt-6 inline-flex items-center rounded-full border border-[var(--border-strong)] bg-white px-5 py-2 text-[14px] font-medium text-[var(--text)] hover:bg-[var(--surface-2)]"
+          className="mt-6 inline-flex items-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-2)]"
         >
           Send another message
         </button>
@@ -69,7 +69,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="space-y-5 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-9"
+      className="space-y-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-9"
     >
       {/* Honeypot */}
       <div className="hidden" aria-hidden="true">
@@ -88,7 +88,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="contact-name"
-          className="block font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--text-2)]"
+          className="block font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-2)]"
         >
           Name
         </label>
@@ -100,16 +100,16 @@ export function ContactForm() {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Your name"
-          className="mt-1.5 w-full rounded-2xl border border-[var(--border-strong)] bg-white px-4 py-3 text-[15px] text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
+          className="mt-1.5 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3 text-base text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
         />
       </div>
 
       <div>
         <label
           htmlFor="contact-email"
-          className="block font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--text-2)]"
+          className="block font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-2)]"
         >
-          Email <span className="text-[var(--accent)]">*</span>
+          Email <span className="text-[var(--accent-text)]">*</span>
         </label>
         <input
           id="contact-email"
@@ -120,16 +120,16 @@ export function ContactForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@company.com"
-          className="mt-1.5 w-full rounded-2xl border border-[var(--border-strong)] bg-white px-4 py-3 text-[15px] text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
+          className="mt-1.5 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3 text-base text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
         />
       </div>
 
       <div>
         <label
           htmlFor="contact-phone"
-          className="block font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--text-2)]"
+          className="block font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-2)]"
         >
-          Phone <span className="text-[var(--accent)]">*</span>
+          Phone <span className="text-[var(--accent-text)]">*</span>
         </label>
         <input
           id="contact-phone"
@@ -140,16 +140,16 @@ export function ContactForm() {
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           placeholder="616.555.0123"
-          className="mt-1.5 w-full rounded-2xl border border-[var(--border-strong)] bg-white px-4 py-3 text-[15px] text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
+          className="mt-1.5 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3 text-base text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
         />
       </div>
 
       <div>
         <label
           htmlFor="contact-message"
-          className="block font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--text-2)]"
+          className="block font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-2)]"
         >
-          Message <span className="text-[var(--accent)]">*</span>
+          Message <span className="text-[var(--accent-text)]">*</span>
         </label>
         <textarea
           id="contact-message"
@@ -159,14 +159,14 @@ export function ContactForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us what you need..."
-          className="mt-1.5 w-full rounded-2xl border border-[var(--border-strong)] bg-white px-4 py-3 text-[15px] text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
+          className="mt-1.5 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3 text-base text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
         />
       </div>
 
       {error && (
         <div
           role="alert"
-          className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-[14px] text-red-700"
+          className="rounded-xl border border-[var(--danger)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger)]"
         >
           {error}
         </div>
@@ -175,7 +175,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3.5 text-base font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
       >
         <span>{submitting ? "Sending..." : "Send Message"}</span>
         <ArrowRight className="h-4 w-4" strokeWidth={1.75} />

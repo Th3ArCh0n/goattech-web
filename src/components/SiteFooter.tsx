@@ -17,7 +17,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--surface)]">
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_1.6fr_1fr_1fr]">
           {/* Brand */}
           <div className="space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
@@ -29,20 +29,20 @@ export function SiteFooter() {
                 height={32}
                 className="h-8 w-8 rounded-full object-contain"
               />
-              <span className="text-[15px] font-semibold tracking-tight text-[var(--text)]">
+              <span className="text-base font-semibold tracking-tight text-[var(--text)]">
                 G.O.A.T. Tech LLC
               </span>
             </Link>
-            <p className="text-[14px] leading-relaxed text-[var(--text-2)]">
+            <p className="text-sm leading-relaxed text-[var(--text-2)]">
               The anti-MSP. Honest business phones, networking, custom
               computers, and security in Greater Grand Rapids.
             </p>
-            <div className="flex items-center gap-4 text-[13px] font-medium text-[var(--text-2)]">
+            <div className="flex items-center gap-4 text-sm font-medium text-[var(--text-2)]">
               <a
                 href="https://instagram.com/thegoattech"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-[var(--accent)]"
+                className="transition-colors hover:text-[var(--accent-text)]"
               >
                 Instagram
               </a>
@@ -50,7 +50,7 @@ export function SiteFooter() {
                 href="https://facebook.com/thegoattech"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-[var(--accent)]"
+                className="transition-colors hover:text-[var(--accent-text)]"
               >
                 Facebook
               </a>
@@ -58,7 +58,7 @@ export function SiteFooter() {
                 href="https://x.com/thegoattech"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-[var(--accent)]"
+                className="transition-colors hover:text-[var(--accent-text)]"
               >
                 X
               </a>
@@ -67,15 +67,15 @@ export function SiteFooter() {
 
           {/* Services & Links */}
           <div>
-            <h2 className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--text-3)]">
+            <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-3)]">
               Navigation
             </h2>
-            <ul className="mt-4 grid grid-cols-1 gap-2.5 text-[14px]">
+            <ul className="mt-2 grid grid-cols-2 gap-x-4 text-sm">
               {FOOTER_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[var(--text-2)] transition-colors hover:text-[var(--accent)]"
+                    className="text-[var(--text-2)] transition-colors hover:text-[var(--accent-text)]"
                   >
                     {item.label}
                   </Link>
@@ -87,21 +87,21 @@ export function SiteFooter() {
           {/* Service Area & Hours */}
           <div className="space-y-6">
             <div>
-              <h2 className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--text-3)]">
+              <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-3)]">
                 Service Area
               </h2>
-              <p className="mt-2.5 text-[14px] text-[var(--text-2)]">
+              <p className="mt-2.5 text-sm text-[var(--text-2)]">
                 Greater Grand Rapids Area
               </p>
             </div>
             <div>
-              <h2 className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--text-3)]">
+              <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-3)]">
                 Hours
               </h2>
-              <p className="mt-2.5 text-[14px] text-[var(--text-2)]">
+              <p className="mt-2.5 text-sm text-[var(--text-2)]">
                 Monday — Friday
               </p>
-              <p className="font-mono text-[13px] text-[var(--text-2)]">
+              <p className="font-mono text-sm text-[var(--text-2)]">
                 8am — 5:30pm
               </p>
             </div>
@@ -109,14 +109,14 @@ export function SiteFooter() {
 
           {/* Contact */}
           <div className="space-y-4">
-            <h2 className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--text-3)]">
+            <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-3)]">
               Contact
             </h2>
-            <div className="space-y-2 text-[14px]">
+            <div className="space-y-2 text-sm">
               <p>
                 <a
                   href="mailto:info@goattechllc.com"
-                  className="text-[var(--text-2)] transition-colors hover:text-[var(--accent)]"
+                  className="text-[var(--text-2)] transition-colors hover:text-[var(--accent-text)]"
                 >
                   info@goattechllc.com
                 </a>
@@ -124,7 +124,7 @@ export function SiteFooter() {
               <p>
                 <a
                   href="tel:6165288033"
-                  className="font-mono text-[var(--text-2)] transition-colors hover:text-[var(--accent)]"
+                  className="font-mono text-[var(--text-2)] transition-colors hover:text-[var(--accent-text)]"
                 >
                   616-528-8033
                 </a>
@@ -133,7 +133,7 @@ export function SiteFooter() {
             <div className="pt-1">
               <Link
                 href="/contact"
-                className="inline-flex items-center rounded-full bg-[var(--accent)] px-4 py-2 text-[13px] font-medium text-white shadow-xs transition-colors hover:bg-[var(--accent-hover)]"
+                className="inline-flex items-center rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
               >
                 Get in touch
               </Link>

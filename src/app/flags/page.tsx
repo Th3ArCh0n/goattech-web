@@ -36,13 +36,13 @@ export default function FlagsPage() {
     <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
       <div className="grid items-center gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent-text)]">
             MSP RED FLAGS
           </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-5xl">
+          <h1 className="mt-3 text-[28px] font-semibold tracking-[-0.04em] text-[var(--text)] sm:text-[40px]">
             It’s Us VS Them
           </h1>
-          <div className="mt-6 space-y-4 text-[17px] leading-[1.65] text-[var(--text-2)]">
+          <div className="mt-6 space-y-4 text-base leading-[1.65] text-[var(--text-2)]">
             <p>
               Being the Anti-MSP means we care deeply about your budgets,
               security, and business, it’s us vs them. Keep reading to see why
@@ -59,7 +59,7 @@ export default function FlagsPage() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
-          <div className="overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
+          <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/flags-vs.webp"
@@ -67,7 +67,7 @@ export default function FlagsPage() {
               className="h-64 w-full object-cover"
             />
           </div>
-          <div className="overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
+          <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/flags-goat.webp"
@@ -82,34 +82,34 @@ export default function FlagsPage() {
         {RED_FLAGS.map((flag) => (
           <article
             key={flag.num}
-            className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8"
           >
-            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
               RED FLAG {flag.num}
             </span>
             <h2 className="mt-2.5 text-2xl font-semibold tracking-[-0.02em] text-[var(--text)]">
               {flag.title}
             </h2>
-            <p className="mt-3 text-[16px] leading-[1.65] text-[var(--text-2)]">
+            <p className="mt-3 text-base leading-[1.65] text-[var(--text-2)]">
               {flag.body}
             </p>
           </article>
         ))}
       </div>
 
-      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[var(--border)] bg-white p-8 shadow-[var(--shadow-card)]">
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8">
         <div>
           <h2 className="text-xl font-semibold text-[var(--text)]">
             Have an MSP quote you want us to review?
           </h2>
-          <p className="mt-1 text-[15px] text-[var(--text-2)]">
+          <p className="mt-1 text-base text-[var(--text-2)]">
             Send it our way and we’ll help you spot hidden fees and redundant
             monthly charges.
           </p>
         </div>
         <Link
           href="/contact"
-          className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+          className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
         >
           <span>Get an honest second opinion</span>
           <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
