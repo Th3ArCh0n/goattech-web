@@ -72,18 +72,18 @@ export default function PhonesPage() {
       {/* Related Phone Links */}
       <div className="mt-16 grid gap-6 sm:grid-cols-2">
         <Link
-          href="/elevator"
+          href="/contact"
           className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-all hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]"
         >
           <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent-text)]">
-            POTS REPLACEMENT
+            NEW CUSTOMERS
           </p>
           <h2 className="mt-2 text-xl font-semibold tracking-tight text-[var(--text)]">
-            Elevator Phones
+            Plan your phone system
           </h2>
           <p className="mt-2 text-base text-[var(--text-2)]">
-            Lost your POTS line for your building’s elevator emergency phone?
-            See how we keep inspectors happy.
+            Tell us how many people need phones and where they work. We’ll help
+            you choose desk phones, mobile apps, or a mix of both.
           </p>
         </Link>
 
