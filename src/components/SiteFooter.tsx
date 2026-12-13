@@ -1,25 +1,12 @@
 import Link from "next/link";
 
-const FOOTER_LINKS = [
-  { href: "/phones", label: "Phones" },
-  { href: "/business-it", label: "Business IT" },
-  { href: "/surveillance", label: "Surveillance / Access Control" },
-  { href: "/elevator", label: "Elevator Phones" },
-  { href: "/training", label: "Training" },
-  { href: "/flags", label: "MSP Red Flags" },
-  { href: "/verticals", label: "Verticals" },
-  { href: "/details-matter", label: "Details Matter" },
-  { href: "https://goatportal.com", label: "GOAT Portal" },
-  { href: "https://goatportal.com/status", label: "System Status" },
-];
-
 export function SiteFooter() {
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--surface)]">
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_1.6fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           {/* Brand */}
-          <div className="space-y-4">
+          <div className="space-y-4 sm:col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -63,25 +50,6 @@ export function SiteFooter() {
                 X
               </a>
             </div>
-          </div>
-
-          {/* Services & Links */}
-          <div>
-            <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-3)]">
-              Navigation
-            </h2>
-            <ul className="mt-2 grid grid-cols-2 gap-x-4 text-sm">
-              {FOOTER_LINKS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-[var(--text-2)] transition-colors hover:text-[var(--accent-text)]"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Service Area & Hours */}

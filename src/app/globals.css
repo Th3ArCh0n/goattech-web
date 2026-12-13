@@ -128,7 +128,6 @@ header a, header button, footer a, main a.inline-flex, main button, input:not([t
   min-height: var(--target);
 }
 header nav a, footer a { display: inline-flex; align-items: center; }
-footer li { display: flex; align-items: center; }
 header nav a.block { display: flex; }
 header button, main button { min-width: var(--target); cursor: pointer; }
 header nav[aria-label="Primary"] { white-space: nowrap; }
