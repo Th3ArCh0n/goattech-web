@@ -13,13 +13,13 @@ export default function ElevatorPage() {
     <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
       <div className="grid items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent-text)]">
             ELEVATOR PHONES · POTS REPLACEMENT
           </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-5xl">
+          <h1 className="mt-3 text-[28px] font-semibold tracking-[-0.04em] text-[var(--text)] sm:text-[40px]">
             Elevator phone not working?
           </h1>
-          <p className="mt-6 text-[17px] leading-[1.68] text-[var(--text-2)]">
+          <p className="mt-6 text-base leading-[1.68] text-[var(--text-2)]">
             Let me tell you a story and see if it sounds familiar. The year is
             2022 and you just received notice from your local POTS (Plain Old
             Telephone Service) provider that they are no longer servicing your
@@ -35,7 +35,7 @@ export default function ElevatorPage() {
           <div className="mt-8">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-base font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
             >
               <span>I want what was taken returned</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -44,7 +44,7 @@ export default function ElevatorPage() {
         </div>
 
         <div className="lg:col-span-6">
-          <div className="overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
+          <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/elevator.webp"

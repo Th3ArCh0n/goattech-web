@@ -32,16 +32,16 @@ export default function VerticalsPage() {
     <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
       <div className="grid items-center gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent-text)]">
             SOME OF OUR NICHES
           </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-5xl">
+          <h1 className="mt-3 text-[28px] font-semibold tracking-[-0.04em] text-[var(--text)] sm:text-[40px]">
             What vertical does your business belong to?
           </h1>
           <div className="mt-7">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-base font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
             >
               <span>Talk with us</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -50,7 +50,7 @@ export default function VerticalsPage() {
         </div>
 
         <div className="lg:col-span-6">
-          <div className="overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]">
+          <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/verticals.webp"
@@ -65,12 +65,12 @@ export default function VerticalsPage() {
         {NICHES.map((niche) => (
           <article
             key={niche.title}
-            className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8"
+            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-8"
           >
             <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[var(--text)]">
               {niche.title}
             </h2>
-            <p className="mt-3 text-[16px] leading-[1.65] text-[var(--text-2)]">
+            <p className="mt-3 text-base leading-[1.65] text-[var(--text-2)]">
               {niche.body}
             </p>
           </article>

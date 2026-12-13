@@ -51,10 +51,10 @@ export default function BusinessItPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
       <div className="max-w-3xl">
-        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-[var(--accent-text)]">
           BUSINESS I.T. SERVICES · SCROLL TO SEE WHAT WE DO
         </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-5xl">
+        <h1 className="mt-3 text-[28px] font-semibold tracking-[-0.04em] text-[var(--text)] sm:text-[40px]">
           Get the GOAT
         </h1>
         <p className="mt-5 text-[18px] leading-relaxed text-[var(--text-2)]">
@@ -69,12 +69,12 @@ export default function BusinessItPage() {
           return (
             <section
               key={item.title}
-              className="grid items-center gap-8 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-10 lg:grid-cols-12 lg:gap-12"
+              className="grid items-center gap-8 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-10 lg:grid-cols-12 lg:gap-12"
             >
               <div
                 className={`lg:col-span-6 ${reverse ? "lg:order-2" : ""}`}
               >
-                <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-white">
+                <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.image}
@@ -87,19 +87,19 @@ export default function BusinessItPage() {
               <div
                 className={`lg:col-span-6 ${reverse ? "lg:order-1" : ""}`}
               >
-                <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--accent)]">
+                <p className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--accent-text)]">
                   {item.eyebrow}
                 </p>
                 <h2 className="mt-2.5 text-2xl font-semibold tracking-[-0.02em] text-[var(--text)] sm:text-3xl">
                   {item.title}
                 </h2>
-                <p className="mt-4 text-[16px] leading-[1.65] text-[var(--text-2)]">
+                <p className="mt-4 text-base leading-[1.65] text-[var(--text-2)]">
                   {item.description}
                 </p>
                 <div className="mt-7">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
                   >
                     <span>{item.cta}</span>
                     <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -111,18 +111,18 @@ export default function BusinessItPage() {
         })}
       </div>
 
-      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[var(--border)] bg-white p-7 shadow-[var(--shadow-card)]">
+      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
         <div>
           <h2 className="text-lg font-semibold text-[var(--text)]">
             Also looking for team training?
           </h2>
-          <p className="mt-1 text-[14px] text-[var(--text-2)]">
+          <p className="mt-1 text-sm text-[var(--text-2)]">
             The only IT company that will teach you how to use us less.
           </p>
         </div>
         <Link
           href="/training"
-          className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] px-5 py-2.5 text-[14px] font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface)]"
+          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-2)]"
         >
           <span>Explore Training</span>
           <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
