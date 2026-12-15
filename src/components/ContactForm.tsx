@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import type { contactServices } from "@/lib/contact-service";
 
-export function ContactForm() {
+export function ContactForm({ service }: { service?: (typeof contactServices)[number] }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -21,7 +22,7 @@ export function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, message, website }),
+        body: JSON.stringify({ name, email, phone, message, website, service }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -129,13 +130,12 @@ export function ContactForm() {
           htmlFor="contact-phone"
           className="block font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-2)]"
         >
-          Phone <span className="text-[var(--accent-text)]">*</span>
+          Phone (optional)
         </label>
         <input
           id="contact-phone"
           name="phone"
           type="tel"
-          required
           autoComplete="tel"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
@@ -158,7 +158,7 @@ export function ContactForm() {
           rows={5}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us what you need..."
+          placeholder={service === "business-phones" ? "Tell us how many users or locations need phones." : "Tell us what you need..."}
           className="mt-1.5 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3 text-base text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
         />
       </div>

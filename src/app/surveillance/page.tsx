@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Surveillance / Access Control",
-  description:
-    "Business security camera systems and low-voltage door access control with no recurring monthly fees.",
-};
+export const metadata = pageMetadata("/surveillance");
 
 export default function SurveillancePage() {
   return (
@@ -16,8 +12,9 @@ export default function SurveillancePage() {
           PHYSICAL SECURITY · ZERO RECURRING FEES
         </p>
         <h1 className="mt-3 text-[28px] font-semibold tracking-[-0.04em] text-[var(--text)] sm:text-[40px]">
-          Surveillance &amp; Access Control
+          Business Security Cameras &amp; Access Control
         </h1>
+        <p className="mt-4 max-w-2xl text-base text-[var(--text-2)]">Plan cameras and controlled entry for your Greater Grand Rapids business. Tell us about your building, entrances, and what you need to see or secure.</p>
       </div>
 
       <div className="mt-12 space-y-10">
@@ -51,10 +48,10 @@ export default function SurveillancePage() {
             </p>
             <div className="mt-7">
               <Link
-                href="/contact"
+                href="/contact?service=commercial-security"
                 className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
               >
-                <span>I don’t have a herd</span>
+                <span>Request a camera quote</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </Link>
             </div>
@@ -69,6 +66,8 @@ export default function SurveillancePage() {
               <img
                 src="/images/surveillance-access.webp"
                 alt="Low-voltage door access control"
+                loading="lazy"
+                decoding="async"
                 className="h-[260px] w-full object-cover sm:h-[340px]"
               />
             </div>
@@ -93,10 +92,10 @@ export default function SurveillancePage() {
             </p>
             <div className="mt-7">
               <Link
-                href="/contact"
+                href="/contact?service=commercial-security"
                 className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
               >
-                <span>Keep them out</span>
+                <span>Discuss door access control</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </Link>
             </div>

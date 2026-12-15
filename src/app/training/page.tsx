@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Training",
-  description:
-    "The only IT company that will teach you how to use us less.",
-};
+export const metadata = pageMetadata("/training");
 
 export default function TrainingPage() {
   return (

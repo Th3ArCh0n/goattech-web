@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-seo";
 import Link from "next/link";
 import { ArrowRight, Camera } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Details Matter (Car Photography)",
-  description:
-    "Details Matter car photography by The GOAT Tech — coming soon.",
-};
+export const metadata = pageMetadata("/details-matter");
 
 export default function DetailsMatterPage() {
   return (

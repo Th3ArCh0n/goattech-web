@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Verticals",
-  description:
-    "Specialized IT, VoIP, and security solutions for churches/nonprofits, mechanic shops, and small-to-medium offices.",
-};
+export const metadata = pageMetadata("/verticals");
 
 const NICHES = [
   {
@@ -36,7 +32,7 @@ export default function VerticalsPage() {
             SOME OF OUR NICHES
           </p>
           <h1 className="mt-3 text-[28px] font-semibold tracking-[-0.04em] text-[var(--text)] sm:text-[40px]">
-            What vertical does your business belong to?
+            IT for Churches, Auto Shops &amp; Offices
           </h1>
           <div className="mt-7">
             <Link
@@ -60,6 +56,8 @@ export default function VerticalsPage() {
           </div>
         </div>
       </div>
+
+      <p className="mt-9 text-base text-[var(--text-2)]">Explore <Link href="/business-it" className="underline">small-business IT support</Link>, <Link href="/phones" className="underline">business phone systems</Link>, and <Link href="/surveillance" className="underline">commercial cameras and access control</Link>.</p>
 
       <div className="mt-14 grid gap-6 md:grid-cols-2">
         {NICHES.map((niche) => (

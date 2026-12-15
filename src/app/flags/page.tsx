@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "MSP Red Flags",
-  description:
-    "Being the Anti-MSP means spotting non-itemized quotes, unnecessary monthly fees, recovery fees, and redundant services.",
-};
+export const metadata = pageMetadata("/flags");
 
 const RED_FLAGS = [
   {
@@ -40,7 +36,7 @@ export default function FlagsPage() {
             MSP RED FLAGS
           </p>
           <h1 className="mt-3 text-[28px] font-semibold tracking-[-0.04em] text-[var(--text)] sm:text-[40px]">
-            It’s Us VS Them
+            4 Red Flags in an IT Support Contract
           </h1>
           <div className="mt-6 space-y-4 text-base leading-[1.65] text-[var(--text-2)]">
             <p>

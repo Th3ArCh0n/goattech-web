@@ -1,10 +1,5 @@
-import type { Metadata } from "next";
-import NotFound from "@/app/not-found";
-
-export const metadata: Metadata = {
-  title: "404",
-};
+import { notFound } from "next/navigation";
 
 export default function FourOhFourPage() {
-  return <NotFound />;
+  notFound();
 }
