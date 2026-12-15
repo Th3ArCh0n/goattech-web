@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { contactServiceLabels, contactServices } from "@/lib/contact-service";
 
 const contactSchema = z.object({
   name: z.string().trim().max(120).optional().default(""),
@@ -7,8 +8,11 @@ const contactSchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(7, "Please enter a valid phone number.")
-    .max(40, "Phone number is too long."),
+    .max(40, "Phone number is too long.")
+    .refine((value) => !value || value.length >= 7, "Please enter a valid phone number.")
+    .optional()
+    .default(""),
+  service: z.enum(contactServices).optional(),
   message: z
     .string()
     .trim()
@@ -52,7 +56,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: firstIssue }, { status: 400 });
   }
 
-  const { name, email, phone, message, website } = parsed.data;
+  const { name, email, phone, message, website, service } = parsed.data;
 
   // Honeypot check: silently accept spam without forwarding
   if (website.trim().length > 0) {
@@ -98,7 +102,8 @@ export async function POST(req: NextRequest) {
     "",
     `Name: ${name || "(not provided)"}`,
     `Email: ${email}`,
-    `Phone: ${phone}`,
+    `Phone: ${phone || "(not provided)"}`,
+    ...(service ? [`Service: ${contactServiceLabels[service]}`] : []),
     `Time: ${timestamp} ET`,
     "",
     "Message:",

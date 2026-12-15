@@ -10,7 +10,6 @@ const SERVICE_LINKS = [
   { href: "/phones", label: "Phones" },
   { href: "/business-it", label: "Business IT" },
   { href: "/surveillance", label: "Surveillance / Access Control" },
-  { href: "/details-matter", label: "Details Matter (Car Photography)" },
 ];
 
 function PortalButtons() {
@@ -125,7 +124,7 @@ export function SiteHeader() {
             <button
               type="button"
               aria-expanded={servicesOpen}
-              aria-controls={servicesOpen ? "services-menu" : undefined}
+              aria-controls="services-menu"
               onClick={() => setServicesOpen((prev) => !prev)}
               className={`inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                 isServiceActive
@@ -142,31 +141,30 @@ export function SiteHeader() {
               />
             </button>
 
-            {servicesOpen && (
-              <div
-                id="services-menu"
-                className="absolute left-0 top-full pt-2"
-              >
-                <div className="w-72 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-1.5 shadow-[var(--shadow-sheet)] backdrop-blur-xl">
-                  {SERVICE_LINKS.map((item) => {
-                    const active = pathname.startsWith(item.href);
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className={`block rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
-                          active
-                            ? "bg-[var(--accent-soft)] text-[var(--accent-text)]"
-                            : "text-[var(--text)] hover:bg-[var(--surface-2)]"
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                    );
-                  })}
-                </div>
+            <div
+              id="services-menu"
+              hidden={!servicesOpen}
+              className="absolute left-0 top-full pt-2"
+            >
+              <div className="w-72 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-1.5 shadow-[var(--shadow-sheet)] backdrop-blur-xl">
+                {SERVICE_LINKS.map((item) => {
+                  const active = pathname.startsWith(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`block rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                        active
+                          ? "bg-[var(--accent-soft)] text-[var(--accent-text)]"
+                          : "text-[var(--text)] hover:bg-[var(--surface-2)]"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
               </div>
-            )}
+            </div>
           </div>
 
           <Link

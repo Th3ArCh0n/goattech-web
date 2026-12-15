@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ChecklistClient } from "@/components/ChecklistClient";
 
-export const metadata: Metadata = {
-  title: "Computer Checklist",
-  description:
-    "New computer preparation checklist from The GOAT Tech.",
-};
+export const metadata = pageMetadata("/newcomp");
 
 export default function NewCompPage() {
   return (

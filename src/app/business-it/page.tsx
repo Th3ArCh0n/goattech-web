@@ -1,29 +1,25 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Business IT",
-  description:
-    "Flawless network & Wi-Fi, structured cabling infrastructure, custom-built computers, and tech billing audits.",
-};
+export const metadata = pageMetadata("/business-it");
 
 const IT_SERVICES = [
   {
     eyebrow: "01 · NETWORKING",
-    title: "Flawless network & Wi-Fi",
+    title: "Business network and Wi-Fi support",
     description:
       "Networks & Wi-Fi is complex to get right, but it's what we're great at. With thousands of network devices and tens of thousands of connected endpoints of experience under our belts, rest assured that complete Wi-Fi coverage is possible in your business - all without monthly fees.",
-    cta: "Make it so",
+    cta: "Talk about your network",
     image: "/images/it-wifi.webp",
     alt: "Enterprise network and Wi-Fi hardware",
   },
   {
     eyebrow: "02 · CABLING",
-    title: "Infrastructure",
+    title: "Structured network cabling",
     description:
       "Network cabling in your building should be the last thing you're worried about. Let us take the reins and plan your new office building, home, or map and label your existing cabling.",
-    cta: "Cable me up",
+    cta: "Discuss a cabling project",
     image: "/images/it-cabling.webp",
     alt: "Structured network cabling infrastructure",
   },
@@ -32,7 +28,7 @@ const IT_SERVICES = [
     title: "Custom Computers",
     description:
       "At GOAT Tech, our hearts are rooted in getting you the absolute best computing experience possible. This is made possible by custom designing and hand building every single computer that goes out our doors. We do not believe in one-size fits all computing solutions because every situation is unique. Just like a snowflake.",
-    cta: "I want a snowflake",
+    cta: "Plan a custom workstation",
     image: "/images/it-computers.webp",
     alt: "Custom designed and hand-built computers",
   },
@@ -41,7 +37,7 @@ const IT_SERVICES = [
     title: "Tech billing audits",
     description:
       "Are you overpaying for your internet service? Have an old fax line you are no longer using? Paying monthly for things you don’t need to? For a flat fee, lets get together and go over your tech related bills and see what we can do to vanquish them to the depths.",
-    cta: "Vanquish my bills",
+    cta: "Ask for a billing audit",
     image: "/images/it-audits.webp",
     alt: "Technology billing audits",
   },
@@ -55,11 +51,10 @@ export default function BusinessItPage() {
           BUSINESS I.T. SERVICES · SCROLL TO SEE WHAT WE DO
         </p>
         <h1 className="mt-3 text-[28px] font-semibold tracking-[-0.04em] text-[var(--text)] sm:text-[40px]">
-          Get the GOAT
+          IT Support for Small Businesses in Grand Rapids
         </h1>
         <p className="mt-5 text-[18px] leading-relaxed text-[var(--text-2)]">
-          Below is a sampling of the different services we provide, take a
-          gander. See what we can do for you.
+          Work directly with a local engineer on day-to-day IT problems and projects in Greater Grand Rapids. We help small teams plan and troubleshoot Wi-Fi, organize cabling, set up workstations, and understand what they’re paying for.
         </p>
       </div>
 
@@ -79,6 +74,8 @@ export default function BusinessItPage() {
                   <img
                     src={item.image}
                     alt={item.alt}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    decoding="async"
                     className="h-[240px] w-full object-cover sm:h-[320px]"
                   />
                 </div>
@@ -98,7 +95,7 @@ export default function BusinessItPage() {
                 </p>
                 <div className="mt-7">
                   <Link
-                    href="/contact"
+                    href="/contact?service=business-it"
                     className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)]"
                   >
                     <span>{item.cta}</span>

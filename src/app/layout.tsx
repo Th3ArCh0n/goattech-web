@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { siteUrl } from "@/lib/site-seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -19,19 +20,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "The GOAT Tech — Business IT, VoIP Phones & Security in Grand Rapids",
-    template: "%s — The GOAT Tech",
-  },
-  description:
-    "We are the anti-MSP. Business phones (GOAT Comms), custom computers, network & Wi-Fi, surveillance, and honest IT support in the Greater Grand Rapids area.",
-  openGraph: {
-    title: "The GOAT Tech",
-    description:
-      "We are the anti-MSP. Business phones, custom computers, network & Wi-Fi, surveillance, and honest IT support in Greater Grand Rapids.",
-    type: "website",
-    siteName: "The GOAT Tech",
-  },
+  metadataBase: new URL(siteUrl),
+  title: "The GOAT Tech",
   icons: {
     icon: [
       { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

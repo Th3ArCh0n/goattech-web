@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-seo";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { contactServiceLabels, isContactService } from "@/lib/contact-service";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Get in touch with The GOAT Tech in the Greater Grand Rapids Area. Call 616.528.8033 or email info@goattechllc.com.",
-};
+export const metadata = pageMetadata("/contact");
 
-export default function ContactPage() {
+export default async function ContactPage({ searchParams }: {
+  searchParams: Promise<{ service?: string | string[] }>;
+}) {
+  const { service } = await searchParams;
+  const selectedService = isContactService(service) ? service : undefined;
   return (
     <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
       <div className="grid gap-12 lg:grid-cols-12">
@@ -113,7 +114,10 @@ export default function ContactPage() {
         </div>
 
         <div className="lg:col-span-7">
-          <ContactForm />
+          {selectedService && (
+            <p className="mb-3 text-sm text-[var(--text-2)]">Request topic: <strong>{contactServiceLabels[selectedService]}</strong></p>
+          )}
+          <ContactForm service={selectedService} />
         </div>
       </div>
     </div>

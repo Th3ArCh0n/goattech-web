@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
+import { pageMetadata, organizationSchema } from "@/lib/site-seo";
 import Link from "next/link";
 import { ArrowRight, Flag, MessageSquare, Phone, Server, ShieldCheck } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "The GOAT Tech",
-};
+export const metadata = pageMetadata("/");
 
 const SERVICE_CARDS = [
   {
@@ -57,13 +55,17 @@ const TESTIMONIALS = [
 export default function HomePage() {
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c") }}
+      />
       <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:py-24">
         <div className="welcome">
           <div>
             <p className="font-mono text-xs font-medium uppercase tracking-widest text-[var(--text-3)]">
               The anti-MSP · Greater Grand Rapids
             </p>
-            <h1 className="mt-4 text-balance font-semibold">What do you need from the GOAT?</h1>
+            <h1 className="mt-4 text-balance font-semibold">Business IT Support &amp; VoIP in Grand Rapids</h1>
             <p className="mt-4 leading-relaxed text-[var(--text-2)]">
               Honest business phones, rock-solid networks, custom hardware, and security
               — without bloated monthly MSP contracts.
