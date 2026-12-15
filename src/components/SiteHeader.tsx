@@ -94,9 +94,9 @@ export function SiteHeader() {
           <img
             src="/logo.png"
             alt=""
-            width={32}
-            height={32}
-            className="h-8 w-8 rounded-full object-contain"
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-full object-contain"
           />
           <span className="text-lg font-semibold tracking-tight text-[var(--text)]">
             The GOAT Tech
